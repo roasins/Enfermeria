@@ -4,6 +4,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pedidos-enfermeria",
   "compatibility_date": "2026-10-01",
+  "main": "worker/index.js",
+  // Keep-alive diario de Supabase (13:00 UTC).
+  "triggers": { "crons": ["0 13 * * *"] },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
