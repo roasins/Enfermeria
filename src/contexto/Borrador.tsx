@@ -4,7 +4,7 @@ import type { Pedido, PedidoItem } from '../lib/tipos'
 import { useAvisos } from './Avisos'
 import { usePerfil } from './Sesion'
 
-export const CAMPOS_PEDIDO = 'id, usuario_id, estado, creado_en, cerrado_en, numero_sap, nota, pedido_items(pedido_id, insumo_id, cantidad, cargado_sap)'
+export const CAMPOS_PEDIDO = 'id, usuario_id, estado, creado_en, fecha_pedido, cerrado_en, numero_sap, nota, pedido_items(pedido_id, insumo_id, cantidad, cargado_sap)'
 
 interface Borrador {
   cargando: boolean
@@ -19,6 +19,7 @@ interface Borrador {
   /** Agrega varios de una vez. Con reemplazar, parte de cero; si no, respeta lo que ya está. */
   ponerVarios: (lista: { insumo_id: string; cantidad: number }[], reemplazar?: boolean) => Promise<void>
   guardarNota: (nota: string) => Promise<void>
+  guardarFecha: (fecha: string) => Promise<void>
   /** Cierra el pedido y lo devuelve. */
   cerrar: () => Promise<Pedido>
   descartar: () => Promise<void>
@@ -147,6 +148,20 @@ export function BorradorProvider({ children }: { children: ReactNode }) {
     [pedido, fallar],
   )
 
+  const guardarFecha = useCallback(
+    async (valor: string) => {
+      if (!pedido || !valor || valor === pedido.fecha_pedido) return
+      const anterior = pedido.fecha_pedido
+      setPedido((p) => (p ? { ...p, fecha_pedido: valor } : p))
+      const { error } = await supabase.from('pedidos').update({ fecha_pedido: valor }).eq('id', pedido.id)
+      if (error) {
+        setPedido((p) => (p ? { ...p, fecha_pedido: anterior } : p))
+        fallar(error)
+      }
+    },
+    [pedido, fallar],
+  )
+
   const cerrar = useCallback(async (): Promise<Pedido> => {
     if (!pedido) throw new Error('No hay pedido en curso')
     const { data, error } = await supabase.from('pedidos').update({ estado: 'cerrado' }).eq('id', pedido.id).select(CAMPOS_PEDIDO).single()
@@ -166,7 +181,7 @@ export function BorradorProvider({ children }: { children: ReactNode }) {
   const cantidadDe = (id: string) => items.find((i) => i.insumo_id === id)?.cantidad ?? 0
 
   return (
-    <Ctx.Provider value={{ cargando, pedido, items, cantidadDe, poner, quitar, ponerVarios, guardarNota, cerrar, descartar, recargar }}>
+    <Ctx.Provider value={{ cargando, pedido, items, cantidadDe, poner, quitar, ponerVarios, guardarNota, guardarFecha, cerrar, descartar, recargar }}>
       {children}
     </Ctx.Provider>
   )

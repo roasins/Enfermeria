@@ -33,6 +33,8 @@ export interface Pedido {
   usuario_id: string
   estado: 'borrador' | 'cerrado'
   creado_en: string
+  /** Fecha del pedido (aaaa-mm-dd, hora de Chile). */
+  fecha_pedido: string
   cerrado_en: string | null
   numero_sap: string | null
   nota: string | null

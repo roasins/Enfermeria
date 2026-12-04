@@ -53,7 +53,7 @@ export function DetallePedido() {
   const cargadas = lineas.filter((l) => l.cargado_sap).length
 
   const excel = () =>
-    descargarExcel({ lineas, solicitante, fecha: pedido.cerrado_en!, numeroSap: pedido.numero_sap, nota: pedido.nota }).catch(fallar)
+    descargarExcel({ lineas, solicitante, fecha: pedido.fecha_pedido, numeroSap: pedido.numero_sap, nota: pedido.nota }).catch(fallar)
 
   const guardarSap = async () => {
     setGuardando(true)
@@ -63,6 +63,14 @@ export function DetallePedido() {
     if (error) return fallar(error)
     setPedido({ ...pedido, numero_sap: valor })
     avisar('Número SAP guardado')
+  }
+
+  const guardarFecha = async (valor: string) => {
+    if (!valor || valor === pedido.fecha_pedido) return
+    const { error } = await supabase.from('pedidos').update({ fecha_pedido: valor }).eq('id', pedido.id)
+    if (error) return fallar(error)
+    setPedido({ ...pedido, fecha_pedido: valor })
+    avisar('Fecha guardada')
   }
 
   const duplicar = async (reemplazar: boolean) => {
@@ -107,7 +115,7 @@ export function DetallePedido() {
         </div>
       )}
 
-      <h1 className="text-2xl font-bold tracking-tight first-letter:uppercase">{fechaLarga(pedido.cerrado_en!)}</h1>
+      <h1 className="text-2xl font-bold tracking-tight first-letter:uppercase">{fechaLarga(pedido.fecha_pedido)}</h1>
       <p className="mt-1 text-slate-600">
         {hora(pedido.cerrado_en!)} · {solicitante || 'Otra usuaria'} · {lineas.length} {lineas.length === 1 ? 'línea' : 'líneas'}
       </p>
@@ -126,6 +134,15 @@ export function DetallePedido() {
           </Link>
         )}
       </div>
+
+      {esMio && (
+        <div className="mt-5">
+          <label className="etiqueta" htmlFor="fecha-pedido">
+            Fecha del pedido
+          </label>
+          <input id="fecha-pedido" type="date" className="campo" value={pedido.fecha_pedido} onChange={(e) => guardarFecha(e.target.value)} />
+        </div>
+      )}
 
       {esMio ? (
         <div className="mt-5">

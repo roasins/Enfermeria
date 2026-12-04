@@ -15,7 +15,7 @@ const items = [
   { insumo_id: 'b', cantidad: 6, cargado_sap: false },
 ]
 const lineas = lineasDePedido(items, insumos)
-const datos = { lineas, solicitante: 'Sofía Araya', fecha: '2026-11-14T15:00:00Z', numeroSap: '4500012345' }
+const datos = { lineas, solicitante: 'Sofía Araya', fecha: '2026-11-14', numeroSap: '4500012345' }
 
 describe('lineasDePedido', () => {
   it('ordena por nombre y numera 10, 20, 30…', () => {
