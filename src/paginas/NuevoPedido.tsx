@@ -34,7 +34,7 @@ export function NuevoPedido() {
   const sugerencias = useMemo(
     () =>
       calcularSugerencias(
-        (ultimos ?? []).map((p) => ({ cerrado_en: p.cerrado_en, items: p.pedido_items })),
+        (ultimos ?? []).map((p) => ({ fecha_pedido: p.fecha_pedido, cerrado_en: p.cerrado_en, items: p.pedido_items })),
         { permitidos: (id) => catalogo.porId.get(id)?.activo === true },
       ),
     [ultimos, catalogo.porId],
@@ -59,7 +59,7 @@ export function NuevoPedido() {
     setRepitiendo(true)
     try {
       await borrador.ponerVarios(lista)
-      avisar(`Se agregaron los insumos del ${fecha(ultimo.cerrado_en!)}${omitidos ? ` (${omitidos} ya no están en el catálogo)` : ''}`)
+      avisar(`Se agregaron los insumos del ${fecha(ultimo.fecha_pedido)}${omitidos ? ` (${omitidos} ya no están en el catálogo)` : ''}`)
     } catch (e) {
       fallar(e)
     } finally {
@@ -141,7 +141,7 @@ export function NuevoPedido() {
             <>
               {ultimo && (
                 <button type="button" className="btn-claro mb-3 w-full" onClick={repetirUltimo} disabled={repitiendo}>
-                  <RotateCcw className="size-5" /> {repitiendo ? 'Agregando…' : `Repetir último pedido (${fecha(ultimo.cerrado_en!)})`}
+                  <RotateCcw className="size-5" /> {repitiendo ? 'Agregando…' : `Repetir último pedido (${fecha(ultimo.fecha_pedido)})`}
                 </button>
               )}
               <ul className="tarjeta divide-y divide-slate-100 overflow-hidden">

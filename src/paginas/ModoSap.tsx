@@ -77,7 +77,7 @@ export function ModoSap() {
     <>
       <div className="mb-3 flex items-center justify-between gap-2">
         <Link to={`/historial/${pedido.id}`} className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-teal-700">
-          <ArrowLeft className="size-4" /> Pedido del {fecha(pedido.cerrado_en!)}
+          <ArrowLeft className="size-4" /> Pedido del {fecha(pedido.fecha_pedido)}
         </Link>
         <div className="flex rounded-xl border border-slate-300 bg-white p-0.5" role="group" aria-label="Vista">
           {(

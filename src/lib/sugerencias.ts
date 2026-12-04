@@ -1,4 +1,5 @@
 export interface PedidoHistorico {
+  fecha_pedido: string
   cerrado_en: string | null
   items: { insumo_id: string; cantidad: number }[]
 }
@@ -21,7 +22,7 @@ export function mediana(valores: number[]): number {
 
 /** Los últimos N pedidos cerrados, del más nuevo al más antiguo. */
 export function ultimosPedidos<T extends PedidoHistorico>(pedidos: T[], cuantos: number): T[] {
-  return [...pedidos].sort((a, b) => (b.cerrado_en ?? '').localeCompare(a.cerrado_en ?? '')).slice(0, cuantos)
+  return [...pedidos].sort((a, b) => b.fecha_pedido.localeCompare(a.fecha_pedido) || (b.cerrado_en ?? '').localeCompare(a.cerrado_en ?? '')).slice(0, cuantos)
 }
 
 /**

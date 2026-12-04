@@ -60,7 +60,7 @@ export function Historial() {
                 <Link to={`/historial/${p.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-slate-100">
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">
-                      {fecha(p.cerrado_en!)} <span className="text-sm font-normal text-slate-500">{hora(p.cerrado_en!)}</span>
+                      {fecha(p.fecha_pedido)} <span className="text-sm font-normal text-slate-500">{hora(p.cerrado_en!)}</span>
                     </p>
                     <p className="text-sm text-slate-600">
                       {total} {total === 1 ? 'línea' : 'líneas'}

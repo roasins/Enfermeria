@@ -7,6 +7,7 @@ import { Hoja } from '../componentes/Hoja'
 import { useAvisos } from '../contexto/Avisos'
 import { useBorrador } from '../contexto/Borrador'
 import { useCatalogo } from '../contexto/Catalogo'
+import { fecha, hoyChile } from '../lib/formato'
 import { lineasDePedido } from '../lib/lineas'
 import type { Insumo } from '../lib/tipos'
 
@@ -111,6 +112,11 @@ export function PedidoEnCurso() {
               </li>
             ))}
           </ul>
+
+          <label className="etiqueta mt-5" htmlFor="fecha-pedido">
+            Fecha del pedido ({fecha(borrador.pedido?.fecha_pedido ?? hoyChile())})
+          </label>
+          <input id="fecha-pedido" type="date" className="campo" value={borrador.pedido?.fecha_pedido ?? hoyChile()} onChange={(e) => borrador.guardarFecha(e.target.value)} />
 
           <label className="etiqueta mt-5" htmlFor="nota">
             Nota (opcional)

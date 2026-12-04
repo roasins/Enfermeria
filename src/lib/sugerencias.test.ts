@@ -3,6 +3,7 @@ import { calcularEstadisticas, inicioPeriodo } from './estadisticas'
 import { calcularSugerencias, mediana } from './sugerencias'
 
 const pedido = (dia: number, items: Record<string, number>) => ({
+  fecha_pedido: `2026-01-${String(dia).padStart(2, '0')}`,
   cerrado_en: `2026-01-${String(dia).padStart(2, '0')}T12:00:00Z`,
   items: Object.entries(items).map(([insumo_id, cantidad]) => ({ insumo_id, cantidad })),
 })
